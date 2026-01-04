@@ -1,0 +1,232 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель администратора - Автосервис МолнияМаквин</title>
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+    <!-- Верхняя панель -->
+    <header class="admin-header">
+        <div class="header-left">
+            <div class="logo-wrapper">
+                <img src="/images/logo.jpg" alt="Логотип" class="logo-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="logo-placeholder" style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center; font-size: 1.5rem; color: #DC143C;">⚡</div>
+            </div>
+            <h1 class="admin-title">Панель администратора</h1>
+        </div>
+        <button class="logout-button" onclick="logout()">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M13 3 L7 3 L7 17 L13 17 M10 7 L10 13 M16 7 L13 10 L16 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Выйти</span>
+        </button>
+    </header>
+
+    <div class="admin-container">
+        <!-- Боковое меню -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-section="orders" onclick="showSection('orders')">
+                    <svg class="nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M9 5 H20 M9 12 H20 M9 19 H20 M4 5 H4.01 M4 12 H4.01 M4 19 H4.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <span class="nav-text">Журнал заказов</span>
+                </button>
+                
+                <button class="nav-item" data-section="clients" onclick="showSection('clients')">
+                    <svg class="nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M17 21 v-2 a4 4 0 0 0-8 0 v2 M13 7 a4 4 0 1 0-8 0 a4 4 0 0 0 8 0 z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="nav-text">Список клиентов</span>
+                </button>
+                
+                <button class="nav-item" data-section="services" onclick="showSection('services')">
+                    <svg class="nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M14.7 6.3 a1 1 0 0 0 0 1.4 l1.6 1.6 a1 1 0 0 0 1.4 0 l3.77-3.77 a6 6 0 0 1-7.94 7.94 l-6.91 6.91 a2.12 2.12 0 0 1-3-3 l6.91-6.91 a6 6 0 0 1 7.94-7.94 l-3.76 3.76 z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="nav-text">Каталог услуг</span>
+                </button>
+                
+                <button class="nav-item" data-section="parts" onclick="showSection('parts')">
+                    <svg class="nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/>
+                        <path d="M9 9 h6 M9 15 h6 M9 12 h6" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <span class="nav-text">Каталог запчастей</span>
+                </button>
+                
+                <button class="nav-item" data-section="mechanics" onclick="showSection('mechanics')">
+                    <svg class="nav-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2 L2 7 L2 17 L12 22 L22 17 L22 7 Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 22 L12 12 M2 7 L12 12 L22 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="nav-text">Карта механиков</span>
+                </button>
+</nav>
+            <button class="stats-button" type="button">
+                <span class="stats-text">Статистика</span>
+            </button>
+        </aside>
+
+        <!-- Центральная область контента -->
+        <main class="content-area">
+            <!-- Приветственный экран -->
+            <div id="welcome-section" class="content-section active">
+                <div class="welcome-content">
+                    <h2 class="welcome-title">Добро пожаловать в панель администратора</h2>
+                    <p class="welcome-text">Выберите раздел в меню слева для работы с данными</p>
+                </div>
+            </div>
+
+            <!-- Журнал заказов -->
+            <div id="orders-section" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">Журнал заказов</h2>
+                    <div class="section-actions">
+                        <button class="search-button" type="button">Поиск</button>
+                        <button class="reset-button is-hidden" type="button">Сбросить поиск</button>
+                        <button class="add-button" onclick="openAddModal('order')">+ Добавить заказ</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table" id="orders-table">
+                        <thead>
+                            <tr>
+                                <th>Клиент</th>
+                                <th>Марка авто</th>
+                                <th>Сумма</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-tbody">
+                            <tr><td colspan="5" class="loading">Загрузка...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Список клиентов -->
+            <div id="clients-section" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">Список клиентов</h2>
+                    <div class="section-actions">
+                        <button class="search-button" type="button">Поиск</button>
+                        <button class="reset-button is-hidden" type="button">Сбросить поиск</button>
+                        <button class="add-button" onclick="openAddModal('client')">+ Добавить клиента</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table" id="clients-table">
+                        <thead>
+                            <tr>
+                                <th>ФИО</th>
+                                <th>Телефон</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="clients-tbody">
+                            <tr><td colspan="4" class="loading">Загрузка...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Каталог услуг -->
+            <div id="services-section" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">Каталог услуг</h2>
+                    <div class="section-actions">
+                        <button class="search-button" type="button">Поиск</button>
+                        <button class="reset-button is-hidden" type="button">Сбросить поиск</button>
+                        <button class="add-button" onclick="openAddModal('service')">+ Добавить услугу</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table" id="services-table">
+                        <thead>
+                            <tr>
+                                <th>Название</th>
+                                <th>Цена</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="services-tbody">
+                            <tr><td colspan="4" class="loading">Загрузка...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Каталог запчастей -->
+            <div id="parts-section" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">Каталог запчастей</h2>
+                    <div class="section-actions">
+                        <button class="search-button" type="button">Поиск</button>
+                        <button class="reset-button is-hidden" type="button">Сбросить поиск</button>
+                        <button class="add-button" onclick="openAddModal('part')">+ Добавить запчасть</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table" id="parts-table">
+                        <thead>
+                            <tr>
+                                <th>Название</th>
+                                <th>Количество</th>
+                                <th>Цена</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="parts-tbody">
+                            <tr><td colspan="5" class="loading">Загрузка...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Карта механиков -->
+            <div id="mechanics-section" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">Карта механиков</h2>
+                    <div class="section-actions">
+                        <button class="search-button" type="button">Поиск</button>
+                        <button class="reset-button is-hidden" type="button">Сбросить поиск</button>
+                        <button class="add-button" onclick="openAddModal('mechanic')">+ Добавить механика</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table" id="mechanics-table">
+                        <thead>
+                            <tr>
+                                <th>ФИО</th>
+                                <th>Телефон</th>
+                                <th>Специализация</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody id="mechanics-tbody">
+                            <tr><td colspan="5" class="loading">Загрузка...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Использованные запчасти -->
+</main>
+    </div>
+
+    <!-- Модальное окно для добавления/редактирования -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <h2 id="modal-title" class="modal-title">Добавить запись</h2>
+            <form id="modal-form" class="modal-form"></form>
+        </div>
+    </div>
+
+    <script src="/js/admin.js?v=4"></script>
+</body>
+</html>
+

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Автосервис МолнияМаквин</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- Шапка -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-container">
+                <div class="logo-wrapper">
+                    <img src="/images/logo.jpg" alt="Логотип МолнияМаквин" class="logo-image" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="logo-placeholder" style="display: none; width: 100%; height: 100%; align-items: center; justify-content: center; font-size: 2rem; color: #DC143C;">⚡</div>
+                </div>
+                <h1 class="site-title">Автосервис МолнияМаквин</h1>
+            </div>
+            <button class="auth-button" onclick="openLoginModal()">
+                <span>Авторизация</span>
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                    <path d="M9 1 L16 9 L9 17 M16 9 L2 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Информационный блок -->
+            <section class="info-section">
+                <h2 class="section-title">Добро пожаловать в автосервис <span class="highlight">МолнияМаквин</span></h2>
+                
+                <div class="info-content">
+                    <div class="info-item">
+                        <div class="info-icon">⚡</div>
+                        <div class="info-item-text">
+                            <h3 class="info-item-title">Профессиональный ремонт</h3>
+                            <p class="info-text">Ремонт и обслуживание автомобилей с гарантией качества. Опыт работы более 10 лет.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">🔧</div>
+                        <div class="info-item-text">
+                            <h3 class="info-item-title">Опытные механики</h3>
+                            <p class="info-text">Наша команда профессионалов готова решить любую проблему с вашим автомобилем.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">⚙️</div>
+                        <div class="info-item-text">
+                            <h3 class="info-item-title">Современное оборудование</h3>
+                            <p class="info-text">Оригинальные запчасти и новейшие технологии — залог долговечности ремонта.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">✅</div>
+                        <div class="info-item-text">
+                            <h3 class="info-item-title">Гарантия качества</h3>
+                            <p class="info-text">Работаем быстро, качественно и с полной ответственностью за результат.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Модальное окно авторизации -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeLoginModal()">&times;</span>
+            <h2 class="login-title">Вход в систему</h2>
+            <form id="loginForm" class="login-form" action="/api/auth/login" method="POST">
+                <!-- Поле логина -->
+                <div class="form-group">
+                    <label for="username" class="form-label">Логин</label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        name="username" 
+                        class="form-input" 
+                        placeholder="Введите логин"
+                        required
+                        autocomplete="username"
+                    >
+                </div>
+
+                <!-- Поле пароля -->
+                <div class="form-group">
+                    <label for="password" class="form-label">Пароль</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        class="form-input" 
+                        placeholder="Введите пароль"
+                        required
+                        autocomplete="current-password"
+                    >
+                </div>
+
+                <!-- Кнопка входа -->
+                <button type="submit" class="login-button">
+                    <span>Войти</span>
+                    <svg class="button-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 2 L18 10 L10 18 M18 10 L2 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+
+                <!-- Сообщение об ошибке -->
+                <div id="errorMessage" class="error-message" style="display: none;"></div>
+            </form>
+            <div class="register-toggle">
+                <span>Нет аккаунта?</span>
+                <button type="button" class="register-link" id="openRegister">Зарегистрироваться</button>
+            </div>
+            <div id="registerBlock" class="register-block" style="display: none;">
+                <div class="form-group">
+                    <label for="registerName" class="form-label">ФИО</label>
+                    <input
+                        type="text"
+                        id="registerName"
+                        name="registerName"
+                        class="form-input"
+                        placeholder="Введите ФИО"
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="registerPhone" class="form-label">Телефон</label>
+                    <input
+                        type="text"
+                        id="registerPhone"
+                        name="registerPhone"
+                        class="form-input"
+                        placeholder="+7-900-000-00-00"
+                    >
+                </div>
+                <button type="button" class="register-button" id="registerSubmit">Зарегистрироваться</button>
+                <div id="registerMessage" class="register-message" style="display: none;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <!-- Отдельный блок режима работы -->
+        <div class="working-hours-section">
+            <h3 class="working-hours-title">Режим работы</h3>
+            <div class="working-hours-grid">
+                <div class="working-hours-item">
+                    <span class="working-days">Пн-Пт</span>
+                    <span class="working-time">9:00 - 20:00</span>
+                </div>
+                <div class="working-hours-item">
+                    <span class="working-days">Сб</span>
+                    <span class="working-time">10:00 - 18:00</span>
+                </div>
+                <div class="working-hours-item">
+                    <span class="working-days">Вс</span>
+                    <span class="working-time closed">Выходной</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Блок контактов и цитаты -->
+        <div class="contacts-quote-section">
+            <div class="contacts-quote-container">
+                <!-- Контакты -->
+                <div class="contacts-block">
+                    <h3 class="contacts-title">Контакты</h3>
+                    <div class="contacts-list">
+                        <p class="footer-text">
+                            <svg class="footer-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                <path d="M8 0 C4.7 0 2 2.7 2 6 C2 10.5 8 16 8 16 C8 16 14 10.5 14 6 C14 2.7 11.3 0 8 0 Z M8 8.5 C6.6 8.5 5.5 7.4 5.5 6 C5.5 4.6 6.6 3.5 8 3.5 C9.4 3.5 10.5 4.6 10.5 6 C10.5 7.4 9.4 8.5 8 8.5 Z"/>
+                            </svg>
+                            г. Москва, ул. Автомобильная, д. 42
+                        </p>
+                        <p class="footer-text">
+                            <svg class="footer-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                <path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568 0 0 0 4.168 6.608 17.569 17.569 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.678.678 0 0 0-.58-.122L9.5 10.5a.678.678 0 0 1-.58-.122L6.5 8.5a.678.678 0 0 1-.122-.58l.5-2.307a.678.678 0 0 0-.122-.58L4.654 1.328z"/>
+                            </svg>
+                            +7 (495) 123-45-67
+                        </p>
+                        <p class="footer-text">
+                            <svg class="footer-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4Zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2Zm13 2.383-4.708 2.825L15 11.105V5.383Zm-.034 6.876-5.64-3.196L2 13.105V6.383l5.326 3.016L13.966 12.26ZM1 13.105l4.708-2.897L1 5.383v7.722Z"/>
+                            </svg>
+                            info@molnyamakvin.ru
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Цитата -->
+                <div class="quote-block">
+                    <div class="quote-icon">⚡</div>
+                    <blockquote class="quote-text">
+                        "Я не просто быстрый, я — Молния! Качество и скорость — это не просто слова, это наш стиль жизни."
+                    </blockquote>
+                    <cite class="quote-author">— Молния Маквин</cite>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Автосервис МолнияМаквин. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="/js/login.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет клиента</title>
+    <link rel="stylesheet" href="/css/client.css">
+</head>
+<body>
+    <header class="client-header">
+        <div class="header-title" id="client-greeting">Здравствуйте, клиент!</div>
+        <button class="logout-button" type="button" onclick="logoutClient()">Выйти</button>
+    </header>
+
+    <main class="client-main">
+        <section class="card">
+            <div class="card-header">
+                <h2>Текущий заказ</h2>
+                <span class="status-badge" id="current-status">—</span>
+            </div>
+            <div class="card-body">
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Номер заказа</span>
+                        <span class="info-value" id="current-order-id">—</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Марка автомобиля</span>
+                        <span class="info-value" id="current-car-brand">—</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Примерная стоимость</span>
+                        <span class="info-value" id="current-price">—</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Дата готовности</span>
+                        <span class="info-value" id="current-ready-date">—</span>
+                    </div>
+                </div>
+                <div class="split-list">
+                    <div class="list-block">
+                        <h3>Список работ</h3>
+                        <ul id="current-services" class="info-list"></ul>
+                    </div>
+                    <div class="list-block">
+                        <h3>Использованные запчасти</h3>
+                        <ul id="current-parts" class="info-list"></ul>
+                    </div>
+                </div>
+                <div id="current-empty" class="empty-state">Данных по текущему заказу нет.</div>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card-header">
+                <h2>История заказов</h2>
+            </div>
+            <div class="card-body">
+                <div class="table-container">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Номер</th>
+                                <th>Марка авто</th>
+                                <th>Статус</th>
+                                <th>Стоимость</th>
+                                <th>Дата готовности</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-body">
+                            <tr>
+                                <td colspan="5" class="loading">Загрузка...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/js/client.js"></script>
+</body>
+</html>
